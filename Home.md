@@ -1,5 +1,8 @@
 # storage_watchdog.py
 
+## file location
+`svadmin/storage_monitor/storage_watchdog.py`
+
 ## Overview
 * Screen files with various filters and summarize result grouped by user.
 * Used for monitoring newly generated files, its sizes and creators.
