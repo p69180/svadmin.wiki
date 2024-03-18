@@ -11,7 +11,7 @@
     python3 storage_watchdog.py ...
     ```
 * There are 2 subcommands, "run" and "interim".
-  * run
+  #### run
     * Quick guide: just run below code at a directory where you want the result to be saved:
       ```
       python3 storage_watchdog.py run
