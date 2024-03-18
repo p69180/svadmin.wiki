@@ -10,47 +10,39 @@
     ```
 * There are 2 subcommands, "run" and "interim".
 
-## How to use
-### run
-    * Quick guide: just run below code at a directory where you want the result to be saved:
-      ```
-      python3 storage_watchdog.py run
-      ```
-    * Run below code to see detailed help message:
-      ```
-      python3 storage_watchdog.py run -h
-      ```
-    * How it works
-      * It initiates a new file screening session, which is performed with linux "find" utility. 
-      * Initially, all subdirectories below "--search-topdir", at most "--depth" lower than "--search-topdir" are identified. These are called `search-subdir`s.
-      * For each `search-subdir`, "find" command is run simultaneously (but at most "--nproc" sessions at a time).
-    * Filtering criteria
-      * Only regular files (not directories) are included.
-      * Value of "--mtime" option, specified in command line, is used for "-mtime" option of "find".
-        * For example, running with `--mtime +5` only includes files with the interval between now and the last modification greater than 5 days.
-        * `--mtime -10` only includes files with the interval between now and the last modification less than 10 days.
-      * Value of "--size" option, specified in command line, is used for "-size" option of "find".
-        * For example, running with `--size +500M` only includes files with size greater than 500 megabytes.
-      * Not specifying `--mtime` or `--size` imposes no restriction on modification time or file size respectively.
-    * Results
-      * Results are stored in a new directory (referred to as "result_topdir").
-      * Name of "result_topdir" is automatically set as "storagemonitor_{datestr}_mtime_{args.mtime}_size_{args.size}"
-      * "result_topdir" is created under the directory specified by "--outdir-topdir" (cwd by default).
-      * "result_topdir" contains follwing files and directories:
-        * args.json : shows command-line arguments used at runtime
-        * logs : not used currently
-        * tmpfiles : all output files are saved here. One file for each `search-subdir` will be created.
-### interim
+## subcommand "run"
+* Quick guide: just run below code at a directory where you want the result to be saved:
+  ```
+  python3 storage_watchdog.py run
+  ```
+* Run below code to see detailed help message:
+  ```
+  python3 storage_watchdog.py run -h
+  ```
+* How it works
+  * It initiates a new file screening session, which is performed with linux "find" utility. 
+  * Initially, all subdirectories below "--search-topdir", at most "--depth" lower than "--search-topdir" are identified. These are called `search-subdir`s.
+  * For each `search-subdir`, "find" command is run simultaneously (but at most "--nproc" sessions at a time).
+* Filtering criteria
+  * Only regular files (not directories) are included.
+  * Value of "--mtime" option, specified in command line, is used for "-mtime" option of "find".
+    * For example, running with `--mtime +5` only includes files with the interval between now and the last modification greater than 5 days.
+    * `--mtime -10` only includes files with the interval between now and the last modification less than 10 days.
+  * Value of "--size" option, specified in command line, is used for "-size" option of "find".
+    * For example, running with `--size +500M` only includes files with size greater than 500 megabytes.
+  * Not specifying `--mtime` or `--size` imposes no restriction on modification time or file size respectively.
+* Results
+  * Results are stored in a new directory (referred to as "result_topdir").
+  * Name of "result_topdir" is automatically set as "storagemonitor_{datestr}_mtime_{args.mtime}_size_{args.size}"
+  * "result_topdir" is created under the directory specified by "--outdir-topdir" (cwd by default).
+  * "result_topdir" contains follwing files and directories:
+    * args.json : shows command-line arguments used at runtime
+    * logs : not used currently
+    * tmpfiles : all output files are saved here. One file for each `search-subdir` will be created.
+
+### subcommand "interim
     * Create a summary of tmpfiles which currently exist. (A session searching over "/home/users" usually takes more than several days to finish completely.)
     * 
-
-
-* You can read full help message by running:
-    ```
-    python3 storage_watchdog.py -h
-    ```
-* Important options include:
-  * 
 
 
 ***
