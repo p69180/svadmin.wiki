@@ -12,7 +12,7 @@
     ```
 * There are 2 subcommands, "run" and "interim".
   * run
-    * Quick guide: just run the below code at a directory where result will be saved:
+    * Quick guide: just run below code at a directory where you want the result to be saved:
       ```
       python3 storage_watchdog.py run
       ```
@@ -39,7 +39,7 @@
       * "result_topdir" contains follwing files and directories:
         * args.json : shows command-line arguments used at runtime
         * logs : not used currently
-        * tmpfiles : all output files are saved here. One file is generated for each `search-subdir`.
+        * tmpfiles : all output files are saved here. One file for each `search-subdir` will be created.
   * interim
     * 
 
