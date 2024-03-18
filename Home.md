@@ -1,4 +1,4 @@
-## storage_monitor.py
+## storage_watchdog.py
 
 ### Overview
 * Screen files with various filters and summarize result grouped by user.
@@ -6,6 +6,12 @@
 * Filtering criteria include modification time and file size.
 
 ### How to use
+* It is a pure python script. Run like:
+    ```
+    python storage_watchdog.py
+    ```
+
+
 
 
 ***
