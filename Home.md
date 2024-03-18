@@ -11,7 +11,7 @@
     python3 storage_watchdog.py ...
     ```
 * There are 2 subcommands, "run" and "interim".
-  #### run
+  * run
     * Quick guide: just run below code at a directory where you want the result to be saved:
       ```
       python3 storage_watchdog.py run
@@ -41,6 +41,7 @@
         * logs : not used currently
         * tmpfiles : all output files are saved here. One file for each `search-subdir` will be created.
   * interim
+    * Create a summary of tmpfiles which currently exist. (A session searching over "/home/users" usually takes more than several days to finish completely.)
     * 
 
 
