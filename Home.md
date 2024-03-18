@@ -16,34 +16,26 @@
     ```
     python3 storage_watchdog.py run -h
     ```
-    * File screening
-      * Running "find" utility
-        * It initiates a new file screening session, which is performed with linux "find" utility. 
-        * The directory specified by "--search-topdir" (/home/users by default) is used as main argument for "find".
-        * Initially, all subdirectories below "--search-topdir", at most "--depth" lower than "--search-topdir" are found.
-          * For each subdirectory, "find" command is run simultaneously (but at most "--nproc" sessions at a time).
-      * Filtering criteria
-        * Only regular files (not directories) are included.
-        * Value of "--mtime" option, specified in command line, is used for "-mtime" option of "find".
-          * For example, running with `--mtime +5` only includes files with the interval between now and the last modification greater than 5 days.
-          * `--mtime -10` only includes files with the interval between now and the last modification less than 10 days.
-        * Value of "--size" option, specified in command line, is used for "-size" option of "find".
-          * For example, running with `--size +500M` only includes files with size greater than 500 megabytes.
-        * Not specifying `--mtime` or `--size` imposes no restriction on modification time or file size respectively.
-    * Results 
-      * Results are stored in a new directory (referred to as "result_topdir"). 
+    * How it works
+      * It initiates a new file screening session, which is performed with linux "find" utility. 
+      * Initially, all subdirectories below "--search-topdir", at most "--depth" lower than "--search-topdir" are identified. These are called `search-subdir`s.
+      * For each `search-subdir`, "find" command is run simultaneously (but at most "--nproc" sessions at a time).
+    * Filtering criteria
+      * Only regular files (not directories) are included.
+      * Value of "--mtime" option, specified in command line, is used for "-mtime" option of "find".
+        * For example, running with `--mtime +5` only includes files with the interval between now and the last modification greater than 5 days.
+        * `--mtime -10` only includes files with the interval between now and the last modification less than 10 days.
+      * Value of "--size" option, specified in command line, is used for "-size" option of "find".
+        * For example, running with `--size +500M` only includes files with size greater than 500 megabytes.
+      * Not specifying `--mtime` or `--size` imposes no restriction on modification time or file size respectively.
+    * Results
+      * Results are stored in a new directory (referred to as "result_topdir").
       * Name of "result_topdir" is automatically set as "storagemonitor_{datestr}_mtime_{args.mtime}_size_{args.size}"
       * "result_topdir" is created under the directory specified by "--outdir-topdir" (cwd by default).
       * "result_topdir" contains follwing files and directories:
         * args.json : shows command-line arguments used at runtime
         * logs : not used currently
-        * tmpfiles : all output files are saved here
-      * 
-      
-      * directory specified by "--outdir-topdir" option.
-      * It includes the following subdirectories:
-        * 
-
+        * tmpfiles : all output files are saved here. One file is generated for each `search-subdir`.
   * interim
     * 
 
