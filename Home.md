@@ -42,7 +42,7 @@
     * tmpfiles : all output files are saved here. One file for each `search-subdir` will be created.
 
 ### subcommand `interim`
-* Create a summary of tmpfiles which currently exist. (A session searching over `/home/users` usually takes more than several days to finish completely.)
+* Create a summary of all tmpfiles which currently exist. (A session searching over `/home/users` usually takes more than several days to finish completely.)
 * Usage
   * It takes only one positional argument. Example usage:
     ```
@@ -51,11 +51,15 @@
   * `result-topdir` in the above command indicates the output directory created by `run` subcommand.
 * It creates a subdirectory named `interim_results` under the `result-topdir`. Under `interim_results`, a subdirectory named as timestamp is created. (referred to as `interim-instance-topdir`)
 * Entries of all tmpfiles are grouped by owner, and one file for each owner ID is created under `interim-instance-topdir`.
-* A file named `_SIZE_BY_USER.tsv.gz` will be created under `interim-instance-topdir`, which contains sum of sizes of all files for each user.
-
+* A file named `_SIZE_BY_USER.tsv.gz` will be created under `interim-instance-topdir`, which contains sum of sizes of all files for each user. An example of its contents looks like:
+  ```
+  $ zcat _SIZE_BY_USER.tsv.gz
+  user1    292463.637 GB
+  user2    176901.701 GB
+  user3    102654.364 GB
+  ```
 
 ***
-
 
 ## rstudio server launcher
 ### Scripts
