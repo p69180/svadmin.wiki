@@ -61,8 +61,8 @@
 
 ***
 
-## rstudio server launcher
-### Scripts
+# rstudio server launcher
+## Scripts
 - All scripts can be run with "-h" option to show help message.
 
 - [rstudio/download_install.sh](rstudio/download_install.sh)
@@ -94,10 +94,10 @@
     - --condapf : Conda environment directory path (e.g. `/path/to/miniconda3/envs/myenv`)
     - --rserverdir : Path to the rstudio server directory. This should look like: `/path/to/rstudio-install-dir/usr/lib/rstudio-server`
 
-### TIPS
+## TIPS
 - 1.4.1717 works! 1.4.1725 easily fails!
 
-### How to setup
+## How to setup
 1. Download and extract Rstudio server rpm file using [rstudio/download_install.sh](rstudio/download_install.sh).
    - You can specify url of rpm file of a specific version with "--rpmfile" option.
    - Links for rstudio rpm files can be found from https://global.rstudio.com/products/rstudio/older-versions/
