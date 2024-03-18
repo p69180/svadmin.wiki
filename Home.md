@@ -12,10 +12,14 @@
     ```
 * There are 2 subcommands, "run" and "interim".
   * run
+    * Quick guide: just run the below code at a directory where result will be saved:
+      ```
+      python3 storage_watchdog.py run
+      ```
     * Run below code to see detailed help message:
-    ```
-    python3 storage_watchdog.py run -h
-    ```
+      ```
+      python3 storage_watchdog.py run -h
+      ```
     * How it works
       * It initiates a new file screening session, which is performed with linux "find" utility. 
       * Initially, all subdirectories below "--search-topdir", at most "--depth" lower than "--search-topdir" are identified. These are called `search-subdir`s.
