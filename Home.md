@@ -1,8 +1,14 @@
 ## storage_monitor.py
+
+### Overview
 * Screen files with various filters and summarize result grouped by user.
 * Used for monitoring newly generated files, its sizes and creators.
 * Filtering criteria include modification time and file size.
 
+### How to use
+
+
+***
 
 
 ## rstudio server launcher
